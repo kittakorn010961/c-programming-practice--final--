@@ -1,4 +1,4 @@
-# C Programming — 25 Practice Problems for Quiz 5 & Final (Lecture 9–14)
+# C Programming — 30 Practice Problems for Quiz 5 & Final (Lecture 9–14)
 
 A practice set built around the second half of the syllabus: functions, prototypes and pass-by-value (Lec 9), function and variable scope (Lec 10), pointers and pass-by-reference (Lec 11), pointers with arrays (Lec 12), strings (Lec 13), and structures (Lec 14). Hard problems also mix in loops, 1D/2D arrays and selection from the first half.
 
@@ -20,24 +20,25 @@ These are original practice problems, not official exam questions. No solution c
 | Easy (5) | E01–E05 | One concept each: prototype/definition/call, swap via pointers, string loop, one struct, global scope |
 | Medium (10) | M01–M10 | Output parameters, pointer arithmetic, string library, array of structs, struct pointers |
 | Hard (10) | H01–H10 | Several topics combined: parsing, sorting structs, validation, simulation, big numbers |
+| Everyday Hard (5) | H11–H15 | Real-life situations (weather, speed camera, bus, dice, birds); every problem mixes functions + strings + pointers + structs |
 
 ## Syllabus coverage (which lecture each problem practises)
 
 | Lecture | Topic | Problems |
 |---|---|---|
-| Lec 9 | Functions: define, prototype, parameters, pass by value | E01, H02, H05, H07, H10 |
+| Lec 9 | Functions: define, prototype, parameters, pass by value | E01, H02, H05, H07, H10, H11–H15 |
 | Lec 10 | Function scope, variable scope, global variables | E05 (plus local variables in every problem) |
-| Lec 11 | Pointers & addresses, pass by reference | E02, M01, M02, M08 |
+| Lec 11 | Pointers & addresses, pass by reference | E02, M01, M02, M08, H11, H13, H14 |
 | Lec 12 | Pointers with arrays, pointer arithmetic | M02, M04, M06, M09, M10, H04, H06 |
-| Lec 13 | Strings: init, I/O, library functions, looping through strings | E03, M03, M04, M05, M09, H01, H03, H04, H06, H08, H09 |
-| Lec 14 | Structures: declare, access, initialise, copy, array of structs, struct in functions | E04, M07, M08, H01, H02, H03, H05, H08, H09, H10 |
+| Lec 13 | Strings: init, I/O, library functions, looping through strings | E03, M03, M04, M05, M09, H01, H03, H04, H06, H08, H09, H11, H12, H13, H15 |
+| Lec 14 | Structures: declare, access, initialise, copy, array of structs, struct in functions | E04, M07, M08, H01, H02, H03, H05, H08, H09, H10, H11–H15 |
 
 ## Study plan
 
 - Session 1 — warm-up: E01–E05 (about 50 minutes total).
 - Session 2 — pointers & arrays: M01, M02, M06, M10, then M08 (struct pointer).
 - Session 3 — strings & structs: M03, M04, M05, M07, M09.
-- Session 4 — integrated: H01–H05. Session 5: H06–H10.
+- Session 4 — integrated: H01–H05. Session 5: H06–H10. Session 6 — everyday integrated: H11–H15.
 - If time is short before Quiz 5, prioritise E02, E05, M01, M06, M08, M09, H02, H04, H05.
 - Mock quiz A (90 minutes): E05 (15 points), M06 (25), M08 (25), H05 (35).
 - Mock quiz B (90 minutes): E02 (15 points), M09 (25), M07 (25), H04 (35).
@@ -51,7 +52,7 @@ Each problem folder in `testcases/` has numbered `.in` / `.out` files (samples f
 ./run_tests.sh E01 e01.c
 ```
 
-The script compiles the file, runs every case and reports PASS/FAIL (trailing whitespace is ignored). All 60 sample outputs and 78 extra cases (138 total) were produced and checked with reference solutions.
+The script compiles the file, runs every case and reports PASS/FAIL (trailing whitespace is ignored). All 70 sample outputs and 93 extra cases (163 total) were produced and checked with reference solutions.
 
 ## Easy
 
@@ -1896,5 +1897,474 @@ Tie: X Y
 ### Additional cases to test
 
 Test a first-round winner, a tie between all remaining candidates, and a tie for last place (the later candidate in the input is eliminated). (3 extra cases in `testcases/H10/`.)
+
+</details>
+
+## Everyday Hard (H11–H15)
+
+Five extra integrated problems built on everyday situations — weather, speeding, buses, dice and nature. Like the real exam, **every problem mixes functions with strings, pointers and structs**. Suggested routine: answer the five planning questions first (struct? loop type? cases? functions? final output?), write a skeleton that compiles, then fill one function at a time.
+
+<details>
+<summary>H11. Weather Station Weekly Report</summary>
+
+**Syllabus:** Lec 9, 11, 13, 14 | **Topics:** fgets • string loop • struct pointer • output parameters • streak
+
+**Difficulty:** Hard | **Suggested time:** 45 minutes
+
+### Task
+
+Use `struct Day { char name[10]; double hi, lo; int valid; };`.
+
+Line 1 is the station name; it may contain spaces, so read it with `fgets`. Print it in upper case as `STATION: NAME`. Then read `n` and `n` lines `day hi lo` (temperatures in °C).
+
+For each day:
+
+- If `lo > hi`, the reading is broken: print `day INVALID`. The day is ignored by every statistic below and it breaks a heatwave streak.
+- Otherwise print a line like `Mon avg=29.25C/84.65F range=8.50` (avg in °C, then °F), where `avg = (hi + lo) / 2` and `range = hi - lo`.
+
+After all days print:
+
+- `Hottest: Tue 36.00C`, the day name and its `hi`, for the valid day with the highest `hi` (first one on a tie), or `Hottest: none`
+- `Heatwave: k`, the longest run of consecutive valid days with `hi >= 35.0`
+- `Week avg: 30.75C`, the mean of the valid daily averages, or `Week avg: none`
+
+You MUST write and use:
+
+- `double toFahrenheit(double c);`
+- `void dayStats(const struct Day *d, double *avg, double *range);` (results through pointers)
+- `int hottestDay(const struct Day d[], int n);` (returns an index, or `-1` if no day is valid)
+- `void toUpperStr(char *s);` (changes the string in place)
+
+### Input and constraints
+
+Station name up to 40 characters. 1 ≤ n ≤ 31. Day names up to 9 characters without spaces. Remember the `\n` left behind by `fgets`, and that `scanf` comes **after** `fgets` here.
+
+### Sample 1
+
+Input:
+
+```text
+Bangkok Noi
+5
+Mon 33.5 25.0
+Tue 36.0 27.5
+Wed 35.0 26.0
+Thu 34.9 26.1
+Fri 35.5 28.0
+```
+
+Output:
+
+```text
+STATION: BANGKOK NOI
+Mon avg=29.25C/84.65F range=8.50
+Tue avg=31.75C/89.15F range=8.50
+Wed avg=30.50C/86.90F range=9.00
+Thu avg=30.50C/86.90F range=8.80
+Fri avg=31.75C/89.15F range=7.50
+Hottest: Tue 36.00C
+Heatwave: 2
+Week avg: 30.75C
+```
+
+### Sample 2
+
+Input:
+
+```text
+Doi Inthanon Peak
+3
+Sat 18.0 9.5
+Sun 12.0 14.0
+Mon 20.5 11.0
+```
+
+Output:
+
+```text
+STATION: DOI INTHANON PEAK
+Sat avg=13.75C/56.75F range=8.50
+Sun INVALID
+Mon avg=15.75C/60.35F range=9.50
+Hottest: Mon 20.50C
+Heatwave: 0
+Week avg: 14.75C
+```
+
+### Additional cases to test
+
+Test a day where `lo > hi` in the middle of a heatwave, `hi` exactly 35.0, all days invalid, and a tie for the hottest day. (3 extra cases in `testcases/H11/`.)
+
+</details>
+
+<details>
+<summary>H12. Speed Camera Fines</summary>
+
+**Syllabus:** Lec 9, 13, 14 | **Topics:** string compare • integer arithmetic • fine rules • sorting structs
+
+**Difficulty:** Hard | **Suggested time:** 45 minutes
+
+### Task
+
+A camera measures how long each car takes to cover a distance. Read `n`, then `n` lines `plate zone meters seconds`.
+
+Speed limits by zone: `SCHOOL` 30, `CITY` 50, `HIGHWAY` 90 km/h (exact upper-case names).
+
+Speed in km/h = meters ÷ seconds × 3.6, **rounded down** to an integer. Use integer arithmetic only: `meters * 36 / (seconds * 10)`.
+
+Fine by `over = speed - limit`:
+
+- `over <= 0`: no fine
+- 1–10: 500 baht · 11–30: 1000 baht · more than 30: 2000 baht
+- in a `SCHOOL` zone the fine is doubled
+
+For each line print one of (check in this order):
+
+- `plate UNKNOWN ZONE`
+- `plate INVALID TIME` when `seconds <= 0`
+- `plate S km/h OK`
+- `plate S km/h OVER o FINE f`
+
+Then print `Violations:` and every fined car as `plate fine`, sorted by fine (high→low), then by `over` (high→low), then by plate (strcmp order). Print `none` if there are no fines. Finally print `Total fines: x`.
+
+Use `struct Record { char plate[11]; int speed; int over; int fine; };` for the fined cars. You MUST write and use:
+
+- `int zoneLimit(const char *zone);` (returns `-1` for an unknown zone)
+- `int speedKmh(int meters, int seconds);`
+- `int computeFine(int speed, int limit, int school);`
+
+### Input and constraints
+
+1 ≤ n ≤ 100. Plates up to 10 characters. 0 ≤ seconds ≤ 3600, 1 ≤ meters ≤ 10000.
+
+### Sample 1
+
+Input:
+
+```text
+5
+ABC123 CITY 500 30
+KK777 SCHOOL 200 15
+ZZ1 HIGHWAY 1000 30
+B22 BEACH 300 10
+TT9 CITY 400 20
+```
+
+Output:
+
+```text
+ABC123 60 km/h OVER 10 FINE 500
+KK777 48 km/h OVER 18 FINE 2000
+ZZ1 120 km/h OVER 30 FINE 1000
+B22 UNKNOWN ZONE
+TT9 72 km/h OVER 22 FINE 1000
+Violations:
+KK777 2000
+ZZ1 1000
+TT9 1000
+ABC123 500
+Total fines: 4500
+```
+
+### Sample 2
+
+Input:
+
+```text
+3
+P1 HIGHWAY 1000 50
+P2 SCHOOL 100 12
+P3 CITY 100 0
+```
+
+Output:
+
+```text
+P1 72 km/h OK
+P2 30 km/h OK
+P3 INVALID TIME
+Violations:
+none
+Total fines: 0
+```
+
+### Additional cases to test
+
+Test `over` exactly 10 and 11, a school-zone car exactly at the limit, `seconds = 0`, and two cars with the same fine and `over` (plate order decides). (3 extra cases in `testcases/H12/`.)
+
+</details>
+
+<details>
+<summary>H13. Bus Route Simulator</summary>
+
+**Syllabus:** Lec 11, 13, 14 | **Topics:** fgets + strtok • pointers to update state • struct
+
+**Difficulty:** Hard | **Suggested time:** 45 minutes
+
+### Task
+
+A bus with `capacity` seats charges a flat `fare` per boarding passenger. Line 1: `capacity fare`. Line 2: `n` (number of stops). Then `n` lines, each `Stop Name,off,on`. The stop name may contain spaces; there are no spaces around the commas.
+
+At every stop, passengers get **off first**, then get on:
+
+- at most `load` people can get off (use the real number in the output)
+- only as many as there are free seats can board; the rest are left behind
+
+Print one line per stop: `name: off=a on=b load=L`. If someone was left behind, append ` left=k`.
+
+After the last stop print:
+
+```text
+Busiest: name (L)      ← highest load after boarding; first stop on a tie; "Busiest: none" if n = 0
+Left behind: x
+Revenue: y             ← boarded passengers × fare
+Final load: z
+```
+
+Use `struct Stop { char name[31]; int off, on; };`. You MUST write and use:
+
+- `void parseStop(char *line, struct Stop *s);` (split the line with `strtok` and convert with `atoi` from `<stdlib.h>`)
+- `int alight(int *load, int want);` (returns how many actually got off and updates `*load`)
+- `int board(int *load, int want, int cap);` (returns how many actually boarded and updates `*load`)
+
+### Input and constraints
+
+1 ≤ capacity ≤ 100, 0 ≤ n ≤ 50. Read the numbers with `scanf`, call `getchar()` once to eat the `\n`, then read each stop line with `fgets` and remove its `\n`.
+
+### Sample 1
+
+Input:
+
+```text
+10 15
+4
+Mahidol Salaya,0,6
+Putthamonthon Sai 4,2,8
+Central Pinklao,5,3
+Victory Monument,7,1
+```
+
+Output:
+
+```text
+Mahidol Salaya: off=0 on=6 load=6
+Putthamonthon Sai 4: off=2 on=6 load=10 left=2
+Central Pinklao: off=5 on=3 load=8
+Victory Monument: off=7 on=1 load=2
+Busiest: Putthamonthon Sai 4 (10)
+Left behind: 2
+Revenue: 240
+Final load: 2
+```
+
+### Sample 2
+
+Input:
+
+```text
+5 20
+3
+A,0,3
+B,4,4
+C,0,2
+```
+
+Output:
+
+```text
+A: off=0 on=3 load=3
+B: off=3 on=4 load=4
+C: off=0 on=1 load=5 left=1
+Busiest: C (5)
+Left behind: 1
+Revenue: 160
+Final load: 5
+```
+
+### Additional cases to test
+
+Test more people wanting to get off than are on the bus, a full bus at a stop, a tie for the busiest stop, and `n = 0`. (3 extra cases in `testcases/H13/`.)
+
+</details>
+
+<details>
+<summary>H14. Dice Tournament</summary>
+
+**Syllabus:** Lec 9, 11, 14 | **Topics:** pointers • scoring function • ranking • tie rules
+
+**Difficulty:** Hard | **Suggested time:** 45 minutes
+
+### Task
+
+`p` players each roll three dice every round for `r` rounds. Line 1: `p r`. Then `p` names (in input order). Then, for each round, `p` lines of three integers (one line per player, in input order).
+
+Score of one roll (check in this order):
+
+- any die outside 1–6 → invalid: print `INVALID name round k` and score 0
+- three of a kind → `30 + 3 × face`
+- a straight (three consecutive values in any order, e.g. 4 2 3) → `25`
+- a pair → `10 + 2 × pair face`
+- otherwise → sum of the dice
+
+After every round print `Round k: leader name (total)`, where the leader has the highest running total (smallest name in strcmp order on a tie).
+
+At the end print the ranking, total high→low then name a-z, with competition ranks (1, 1, 3): `rank name total`. Finally print `Best roll: name round k score s` for the highest single-roll score (the earliest round, then the earlier player in input order, on a tie).
+
+Use `struct Player { char name[21]; int total; int best; int bestRound; };`. You MUST write and use:
+
+- `void sort3(int *a, int *b, int *c);` (sorts three values ascending through pointers)
+- `int scoreRoll(int a, int b, int c);` (returns `-1` for an invalid roll and calls `sort3`)
+
+Do not let the final sort change the order used for the `Best roll` tie rule (sort a copy).
+
+### Input and constraints
+
+2 ≤ p ≤ 8, 1 ≤ r ≤ 20. Names up to 20 characters without spaces.
+
+### Sample 1
+
+Input:
+
+```text
+3 2
+Korn
+Nida
+Ben
+4 4 4
+1 2 3
+2 5 2
+6 1 3
+6 6 2
+3 4 5
+```
+
+Output:
+
+```text
+Round 1: leader Korn (42)
+Round 2: leader Korn (52)
+1 Korn 52
+2 Nida 47
+3 Ben 39
+Best roll: Korn round 1 score 42
+```
+
+### Sample 2
+
+Input:
+
+```text
+2 2
+Amy
+Zed
+1 1 1
+7 2 3
+3 2 1
+5 5 5
+```
+
+Output:
+
+```text
+INVALID Zed round 1
+Round 1: leader Amy (33)
+Round 2: leader Amy (58)
+1 Amy 58
+2 Zed 45
+Best roll: Zed round 2 score 45
+```
+
+### Additional cases to test
+
+Test an invalid die (0 or 7), a straight given out of order, a tie in total (same rank), and a tie for the round leader. (3 extra cases in `testcases/H14/`.)
+
+</details>
+
+<details>
+<summary>H15. Bird-Watching Log</summary>
+
+**Syllabus:** Lec 9, 13, 14 | **Topics:** read until EOF • manual string parsing • normalise case • find-or-add
+
+**Difficulty:** Hard | **Suggested time:** 45 minutes
+
+### Task
+
+A nature club logs sightings, one per line, until end of input: `hh:mm species count`. Species names are a single word in any mix of upper/lower case (`myna`, `MYNA` and `Myna` are the same species).
+
+Skip a line (print `SKIP line k`, where `k` counts every line read, starting at 1) when:
+
+- the time is not exactly 5 characters `dd:dd`, or the hour is above 23, or the minute is above 59
+- `count <= 0`
+
+For valid lines, store the species name as **first letter upper case, the rest lower case**, and keep its total birds, number of sightings, and the earliest time it was seen (as the original `hh:mm` text).
+
+After the input ends, print each species sorted by total (high→low), then name (a-z):
+
+```text
+Name total=T sightings=S first=hh:mm
+```
+
+Then `Morning: x` (birds seen before 12:00) and `Afternoon: y` (12:00 or later), then `Most common: Name`. If nothing valid was logged, print only `No sightings`.
+
+Use `struct Species { char name[21]; int total; int sightings; int firstMin; char first[6]; };`. You MUST write and use:
+
+- `void normalize(char *s);`
+- `int toMinutes(const char *t);` (parse the characters yourself, e.g. `t[0] - '0'`; return `-1` if invalid)
+- `int findSpecies(struct Species list[], int n, const char *name);` (returns an index or `-1`)
+
+### Input and constraints
+
+At most 100 species and 500 lines. Read with `while (scanf("%9s %20s %d", t, name, &cnt) == 3)` — read the time as a **string**, not with `%d:%d`.
+
+### Sample 1
+
+Input:
+
+```text
+07:45 kingfisher 2
+08:10 Myna 5
+13:30 KINGFISHER 1
+9:00 sparrow 3
+11:59 myna 4
+12:00 egret 6
+```
+
+Output:
+
+```text
+SKIP line 4
+Myna total=9 sightings=2 first=08:10
+Egret total=6 sightings=1 first=12:00
+Kingfisher total=3 sightings=2 first=07:45
+Morning: 11
+Afternoon: 7
+Most common: Myna
+```
+
+### Sample 2
+
+Input:
+
+```text
+06:00 Egret 2
+06:30 heron 0
+24:10 heron 3
+05:55 egret 1
+```
+
+Output:
+
+```text
+SKIP line 2
+SKIP line 3
+Egret total=3 sightings=2 first=05:55
+Morning: 3
+Afternoon: 0
+Most common: Egret
+```
+
+### Additional cases to test
+
+Test `9:00` (4 characters), `24:10`, `10:61`, a zero count, mixed-case names of the same species, and a sighting exactly at 12:00. (3 extra cases in `testcases/H15/`.)
 
 </details>

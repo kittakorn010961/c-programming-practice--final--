@@ -1,0 +1,6 @@
+North Gate: off=0 on=8 load=8
+South Gate: off=0 on=0 load=8 left=4
+Busiest: North Gate (8)
+Left behind: 4
+Revenue: 96
+Final load: 8
