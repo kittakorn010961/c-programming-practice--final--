@@ -1,0 +1,8 @@
+STATION: HAT YAI
+D1 avg=30.00C/86.00F range=10.00
+D2 avg=31.00C/87.80F range=10.00
+D3 INVALID
+D4 avg=32.00C/89.60F range=10.00
+Hottest: D4 37.00C
+Heatwave: 2
+Week avg: 31.00C

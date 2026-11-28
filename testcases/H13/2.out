@@ -1,0 +1,7 @@
+A: off=0 on=3 load=3
+B: off=3 on=4 load=4
+C: off=0 on=1 load=5 left=1
+Busiest: C (5)
+Left behind: 1
+Revenue: 160
+Final load: 5

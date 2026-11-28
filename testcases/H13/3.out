@@ -1,0 +1,7 @@
+Start: off=0 on=3 load=3 left=2
+Mid: off=1 on=1 load=3 left=4
+End: off=3 on=0 load=0
+Busiest: Start (3)
+Left behind: 6
+Revenue: 40
+Final load: 0
